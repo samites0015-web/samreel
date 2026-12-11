@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Tesfaye — AI video</title>
+<meta name="claude:search" content="Portfolio website for an AI video editor and creative director, styled like an editorial CV on warm paper with oxblood accents. Visitors scroll through scattered, tilted film frames joined by dashed lines, watch three short AI-made films (a street drama, a skincare UGC ad and a coffee commercial), read the working process and find contact details. Similar to a director's showreel site or an editorial contact sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a director's showreel, confident and quiet
+   IDEA   the editorial CV turned into a cutting-room contact sheet: tilted film frames pinned on paper, joined by dashed edit lines, a timecode that runs as you scroll
+   PICTURE the films themselves, scattered but on a grid, playing when they reach the screen
+   COLOUR warm paper, near-black ink, oxblood accent (from the resume); night: dark espresso paper
+   TYPE   Instrument Serif display, Inter Tight text, JetBrains Mono for slate labels
+   LAYOUT laptop: name across the top, frames scattered beneath; phone: name, then a two-column scatter */
+:root{color-scheme:light dark;--bg:light-dark(#f2ede4,#14100e);--paper:light-dark(#faf7f1,#1d1815);--ink:light-dark(#1a1613,#efe7da);--soft:light-dark(#6b625a,#a99e91);--line:light-dark(#cdc3b4,#3d342e);--ox:light-dark(#7d1d2c,#d0566a);--ox-ink:light-dark(#fff,#14100e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mono{font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+a{color:inherit}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;transition:transform 1s cubic-bezier(.2,.8,.1,1)}
+.js .split:not(.in) .w>span{transform:translateY(110%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.solid{border-bottom-color:var(--line)}
+.logo{font:italic 26px/1 "Instrument Serif",serif;text-decoration:none;color:var(--ox)}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--soft);transition:color .2s}
+.nav nav a:hover{color:var(--ink)}
+.tc{display:flex;align-items:center;gap:8px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--ox);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:600px){.tc{display:none}.nav nav{gap:16px}}
+</style>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">S.T.</a>
+  <div class="tc mono"><span class="rec"></span>TC <span id="tc">00:00:00:00</span></div>
+  <nav><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+</header>
+
+<style>
+.hero{position:relative;padding-top:110px;padding-bottom:40px}
+.slate{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--soft);margin-bottom:22px}
+.slate b{color:var(--ox);font-weight:500}
+.name{font-size:clamp(64px,13vw,196px);line-height:.88;letter-spacing:-.035em;margin:0}
+.name em{color:var(--ox)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:26px}
+.role{font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0 0 8px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--soft);max-width:54ch;margin:0}
+.lede strong{color:var(--ink);font-weight:500}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--soft)}
+.facts a,.facts span:last-child{text-decoration:none;font-size:15px;overflow-wrap:anywhere;text-align:right}
+@media(max-width:760px){.hero-row{grid-template-columns:1fr}}
+</style>
+<section class="hero wrap" id="top">
+  <div class="slate mono rv"><span data-scramble>Editorial CV</span><span>Reel <b>2026</b></span><span data-scramble>Addis Ababa · Remote</span></div>
+  <h1 class="name serif split">Samuel <em>Tesfaye</em></h1>
+  <div class="hero-row">
+    <div class="rv">
+      <p class="role">AI video editor &amp; creative director</p>
+      <p class="lede">I make AI-driven human dramas, UGC and short-form ads that don't look like AI. It comes down to pacing, motion and one rule: <strong>make the audience earn the right to see the next frame.</strong></p>
+    </div>
+    <div class="facts rv">
+      <div><span class="mono">Email</span><a href="mailto:samites0015@gmail.com">samites0015@gmail.com</a></div>
+      <div><span class="mono">Phone</span><a href="tel:+251924146789">+251 924 146 789</a></div>
+      <div><span class="mono">Based in</span><span>Addis Ababa, Ethiopia</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.board{position:relative;height:clamp(560px,62vw,760px);margin-top:10px}
+.board svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links .dash{fill:none;stroke:var(--soft);stroke-width:1.2;stroke-dasharray:5 6;opacity:.75}
+.links .dot{fill:var(--bg);stroke:var(--soft);stroke-width:1.2}
+.frame{position:absolute;margin:0;background:var(--paper);padding:10px 10px 12px;box-shadow:0 1px 0 var(--line),0 18px 30px -22px rgba(30,15,10,.45);border:1px solid var(--line);transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.frame:hover{transform:rotate(0deg) scale(1.03);z-index:5}
+.frame img{display:block;width:100%;height:auto}
+.frame figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:9px;color:var(--soft);font-size:10.5px}
+.frame .pin{position:absolute;top:-7px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:var(--ox);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.f1{left:0;top:4%;width:36%;--r:-3deg}
+.f2{left:39%;top:0;width:19%;--r:2.5deg}
+.f3{right:0;top:8%;width:38%;--r:2deg}
+.f4{left:8%;top:56%;width:30%;--r:2deg}
+.f5{left:44%;top:58%;width:27%;--r:-2.5deg}
+.f6{right:2%;top:62%;width:17%;--r:-1.5deg}
+.note{position:absolute;max-width:230px;color:var(--soft);font:italic 21px/1.25 "Instrument Serif",serif}
+.n1{left:61%;top:46%}
+@media(max-width:700px){
+  .board{height:auto;display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "d d" "e f" "n n";gap:28px 18px;padding-top:12px}
+  .frame{position:relative;inset:auto!important;width:auto!important;padding:7px 7px 9px}
+  .frame figcaption{font-size:9.5px}
+  .f1{grid-area:a;margin-right:12%}.f2{grid-area:b}.f6{grid-area:c;margin-top:34px}.f3{grid-area:d;margin-left:10%}.f4{grid-area:e}.f5{grid-area:f;margin-top:22px}
+  .note{grid-area:n}
+  .note{position:relative;inset:auto;max-width:none}
+  .board svg.links{display:none}
+}
+</style>
+<section class="wrap" aria-label="Contact sheet">
+  <div class="board" id="board">
+    <svg class="links" id="links" aria-hidden="true"></svg>
+    <figure class="frame f1" data-speed=".04" data-link="f2"><span class="pin"></span><img src="media/still_walk.jpg" alt="A couple laughing as they walk down a city street at golden hour" width="1280" height="720"><figcaption class="mono"><span>Scene 01 · Drama</span><span>16:9 · 24fps</span></figcaption></figure>
+    <figure class="frame f2" data-speed="-.06" data-link="f3"><span class="pin"></span><img src="media/still_hold.jpg" alt="A woman holding up a serum bottle in her bathroom" width="720" height="1280"><figcaption class="mono"><span>UGC ad</span><span>9:16</span></figcaption></figure>
+    <figure class="frame f3" data-speed=".05" data-link="f6"><span class="pin"></span><img src="media/still_bag.jpg" alt="A latte beside a Habesha Roast coffee bag in morning light" width="1280" height="720"><figcaption class="mono"><span>Campaign · Coffee</span><span>16:9</span></figcaption></figure>
+    <figure class="frame f4" data-speed="-.03" data-link="f5"><span class="pin"></span><img src="media/still_cry.jpg" alt="Close-up of the woman's face in tears after the crash" width="1280" height="720"><figcaption class="mono"><span>Scene 01 · 00:00:09:10</span><span>Close-up</span></figcaption></figure>
+    <figure class="frame f5" data-speed=".06" data-link="f6"><span class="pin"></span><img src="media/still_beans.jpg" alt="Roasted coffee beans bouncing in slow motion" width="1280" height="720"><figcaption class="mono"><span>Macro · 120fps look</span><span>Coffee</span></figcaption></figure>
+    <figure class="frame f6" data-speed="-.05"><span class="pin"></span><img src="media/still_apply.jpg" alt="The woman applying serum with a dropper" width="720" height="1280"><figcaption class="mono"><span>Demo</span><span>9:16</span></figcaption></figure>
+    <p class="note n1 rv">Every frame here is AI. None of it should feel like it.</p>
+  </div>
+</section>
+
+<style>
+.rib-wrap{overflow:hidden;padding:14px 0;margin-top:clamp(26px,5vw,66px)}
+.ribbon{background:var(--ox);color:var(--ox-ink);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.02)}
+.track{display:flex;width:max-content;animation:roll 38s linear infinite}
+.track span{font:italic clamp(26px,3.4vw,44px)/1 "Instrument Serif",serif;padding-right:40px;white-space:nowrap}
+.track span::after{content:"✳";font-style:normal;font-size:.6em;margin-left:40px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+</style>
+<div class="rib-wrap" aria-hidden="true"><div class="ribbon"><div class="track" id="track"></div></div></div>
+
+<style>
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:end;padding-top:clamp(70px,9vw,130px);margin-bottom:clamp(30px,4vw,56px)}
+.sec-head h2{font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.03em;margin:0}
+.sec-head p{color:var(--soft);margin:0;max-width:46ch;justify-self:end}
+@media(max-width:700px){.sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}}
+.piece{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;margin-bottom:clamp(70px,10vw,140px);position:relative}
+.screen{position:relative;background:#0c0a09;border:1px solid var(--line);padding:10px;transform:rotate(var(--r,0deg));box-shadow:0 30px 50px -36px rgba(30,10,5,.6)}
+.screen video{display:block;width:100%;height:auto;background:#000}
+.hud{position:absolute;left:22px;right:22px;top:20px;display:flex;justify-content:space-between;color:#fff;font-size:11px;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.hud i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.hud i::before{content:"";width:7px;height:7px;border-radius:50%;background:#e0394f}
+.bar{position:absolute;left:10px;right:10px;bottom:10px;height:3px;background:rgba(255,255,255,.18)}
+.bar span{display:block;height:100%;width:0;background:#fff}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ox);outline-offset:3px}
+.info .idx{color:var(--ox);margin-bottom:14px}
+.info h3{font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em;margin:0 0 6px}
+.info .kind{color:var(--soft);margin:0 0 18px}
+.info p{margin:0 0 18px;max-width:48ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{border:1px solid var(--line);padding:6px 10px;font-size:11px;color:var(--soft)}
+.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.beats figure{margin:0}.beats img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line)}
+.beats figcaption{font-size:10.5px;color:var(--soft);margin-top:6px}
+.p1 .screen{grid-column:1/9;--r:-1deg}.p1 .info{grid-column:9/13}
+.p2 .screen{grid-column:7/11;grid-row:1;--r:1.6deg;max-width:380px;justify-self:center;width:100%}.p2 .info{grid-column:1/7;grid-row:1}
+.p2 .side{grid-column:11/13;grid-row:1;align-self:end;margin:0 0 30px;transform:rotate(-3deg)}
+.p3 .screen{grid-column:2/11;--r:.8deg}.p3 .info{grid-column:3/11;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 40px;align-items:start}
+.p3 .info .head{grid-column:1/-1}
+.side img{display:block;width:100%;border:8px solid var(--paper);outline:1px solid var(--line)}
+.side figcaption{font-size:10.5px;color:var(--soft);margin-top:6px}
+.link-v{position:absolute;pointer-events:none}
+@media(max-width:860px){
+  .piece{grid-template-columns:1fr;gap:26px}
+  .piece .screen,.piece .info,.p2 .side{grid-column:1!important;grid-row:auto!important}
+  .p2 .side{display:none}
+  .p2 .screen{order:-1;max-width:320px}
+  .p3 .info{grid-template-columns:1fr}
+}
+</style>
+<section class="wrap" id="work">
+  <div class="sec-head">
+    <h2 class="serif split">Selected work</h2>
+    <p class="rv">Three ten-second pieces, each made start to finish with AI generation and edited by hand.</p>
+  </div>
+
+  <article class="piece p1">
+    <div class="screen rv">
+      <video src="media/drama.mp4" poster="media/still_walk.jpg" muted loop playsinline preload="none" aria-label="Four Years, a 10 second drama"></video>
+      <div class="hud mono"><i>Rec</i><span class="t">00:00:00:00</span></div>
+      <div class="bar"><span></span></div>
+    </div>
+    <div class="info rv">
+      <div class="idx mono" data-scramble>01 · Narrative</div>
+      <h3 class="serif">Four Years</h3>
+      <p class="kind">Human drama · 16:9 · 10s</p>
+      <p>Her dad is coming home after four years. She spots his taxi, he waves, and then the light turns green. One handheld take, carried by fast camera moves instead of cuts.</p>
+      <ul class="tags mono"><li>Face &amp; shot lock</li><li>Real pacing</li><li>Dialogue &amp; SFX</li></ul>
+      <div class="beats">
+        <figure><img src="media/still_walk.jpg" alt="" loading="lazy"><figcaption class="mono">00:00 Hope</figcaption></figure>
+        <figure><img src="media/still_laugh.jpg" alt="" loading="lazy"><figcaption class="mono">00:03 Joy</figcaption></figure>
+        <figure><img src="media/still_cry.jpg" alt="" loading="lazy"><figcaption class="mono">00:08 Loss</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="piece p2">
+    <div class="info rv">
+      <div class="idx mono" data-scramble>02 · Paid social</div>
+      <h3 class="serif">Two Weeks</h3>
+      <p class="kind">UGC product demo · 9:16 · 10s</p>
+      <p>A creator in her own bathroom, shot on a phone front camera: hook to camera, then the product in use. No grade and no studio light, because UGC dies the moment it looks produced.</p>
+      <p>Edited to the four-beat formula: hook, build, demonstrate, call to action.</p>
+      <ul class="tags mono"><li>Hook variants</li><li>Phone-real look</li><li>Clean captions</li></ul>
+    </div>
+    <div class="screen rv">
+      <video src="media/ugc.mp4" poster="media/still_hold.jpg" muted loop playsinline preload="none" aria-label="Two Weeks, a 10 second UGC skincare ad"></video>
+      <div class="hud mono"><i>Rec</i><span class="t">00:00:00:00</span></div>
+      <div class="bar"><span></span></div>
+    </div>
+    <figure class="side rv"><img src="media/still_apply.jpg" alt="Applying the serum" loading="lazy"><figcaption class="mono">Beat 03 · Demo</figcaption></figure>
+  </article>
+
+  <article class="piece p3">
+    <div class="screen rv">
+      <video src="media/coffee.mp4" poster="media/still_bag.jpg" muted loop playsinline preload="none" aria-label="Habesha Roast, a 10 second coffee commercial"></video>
+      <div class="hud mono"><i>Rec</i><span class="t">00:00:00:00</span></div>
+      <div class="bar"><span></span></div>
+    </div>
+    <div class="info rv">
+      <div class="head">
+        <div class="idx mono" data-scramble>03 · Commercial</div>
+        <h3 class="serif">Habesha Roast</h3>
+        <p class="kind">Product commercial · 16:9 · 10s · spec brand</p>
+      </div>
+      <p>Bean, pour, swirl, cup. The camera flies through one continuous move and speed-ramps into slow motion on each moment, finishing on the product in morning light.</p>
+      <ul class="tags mono"><li>Motion design</li><li>Speed ramps</li><li>Sound design</li><li>Small biz spots</li></ul>
+    </div>
+  </article>
+</section>
+
+<style>
+.proc{background:var(--paper);border-block:1px solid var(--line);margin-top:20px}
+.beat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.beat{padding:28px 26px 30px 0;border-right:1px solid var(--line);position:relative}
+.beat+.beat{padding-left:26px}.beat:last-child{border-right:0}
+.beat .no{color:var(--ox)}
+.beat h4{font:400 32px/1.05 "Instrument Serif",serif;margin:12px 0 10px;letter-spacing:-.01em}
+.beat p{margin:0;color:var(--soft);font-size:15.5px}
+.beat .stamp{position:absolute;right:20px;top:24px;font:italic 64px/1 "Instrument Serif",serif;color:var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:34px 0 clamp(60px,8vw,100px)}
+.tools span{border:1px solid var(--ink);padding:9px 14px;font-size:12px;transition:background .25s,color .25s}
+.tools span:hover{background:var(--ink);color:var(--bg)}
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;padding-bottom:clamp(60px,8vw,100px)}
+.also h4{font:400 30px/1.1 "Instrument Serif",serif;margin:0 0 8px}
+.also p{margin:0;color:var(--soft)}
+@media(max-width:760px){.beat-row,.also{grid-template-columns:1fr}.beat,.beat+.beat{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="proc" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="serif split">How a frame gets made</h2>
+      <p class="rv">Nailing AI video is 90% direction and edit. I direct shots in Google Flow and Higgsfield, run review and delivery through Muse.ai, and finish in Premiere, After Effects and CapCut.</p>
+    </div>
+    <div class="beat-row">
+      <div class="beat rv"><span class="stamp">i</span><div class="no mono" data-scramble>Beat 01–02</div><h4>Hook &amp; build</h4><p>Stop the scroll in the first two seconds, with an image or a line, then build tension fast. No dead air.</p></div>
+      <div class="beat rv"><span class="stamp">ii</span><div class="no mono" data-scramble>Beat 03</div><h4>Demonstrate</h4><p>Shot in Google Flow and Higgsfield, with locked characters and smooth movement for the story, product or transformation.</p></div>
+      <div class="beat rv"><span class="stamp">iii</span><div class="no mono" data-scramble>Beat 04</div><h4>Cut, motion &amp; CTA</h4><p>Edit, sound design and colour in Premiere, After Effects and CapCut, delivered through Muse.ai with a clear call to action.</p></div>
+    </div>
+    <div class="tools mono rv"><span>Google Flow</span><span>Higgsfield</span><span>Muse.ai</span><span>Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>ElevenLabs</span><span>Midjourney</span></div>
+    <div class="also">
+      <div class="rv"><h4>YouTube &amp; motion design</h4><p>Long-form retention cuts, kinetic typography, custom callouts and clean audio mixing.</p></div>
+      <div class="rv"><h4>Dropshipping &amp; small business</h4><p>From a raw product link or a local brief to ad creative that sells: problem, solution, hook variants.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding-top:clamp(80px,11vw,160px);padding-bottom:40px}
+.contact h2{font-size:clamp(54px,10vw,150px);line-height:.9;letter-spacing:-.035em;margin:0 0 40px}
+.contact h2 em{color:var(--ox)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px;border-block:1px solid var(--ink);padding:22px 0}
+.mail a{font:400 clamp(28px,4.6vw,58px)/1.1 "Instrument Serif",serif;text-decoration:none;overflow-wrap:anywhere;flex:1 1 auto}
+.mail a:hover{color:var(--ox)}
+.copy{min-height:44px;padding:0 18px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.copy:hover{background:var(--ink);color:var(--bg)}
+.ct-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:22px 0}
+.ct-row span{display:block;color:var(--soft);margin-bottom:4px}
+.ct-row a{text-decoration:none}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--soft);padding:30px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:600px){.ct-row{grid-template-columns:1fr}}
+</style>
+<section class="contact wrap" id="contact">
+  <h2 class="serif split">Let's cut the <em>next frame.</em></h2>
+  <div class="mail rv"><a href="mailto:samites0015@gmail.com">samites0015@gmail.com</a><button class="copy" type="button" id="copy">Copy email</button></div>
+  <div class="ct-row rv">
+    <div><span class="mono">Phone</span><a href="tel:+251924146789">+251 924 146 789</a></div>
+    <div><span class="mono">Location</span>Addis Ababa, Ethiopia</div>
+    <div><span class="mono">Available for</span>Drama, UGC &amp; short-form ads</div>
+  </div>
+  <footer class="foot mono"><span>© 2026 Samuel Tesfaye</span><span>Spec work · All films AI-generated, hand-edited</span><span>End of reel · <span id="tc2">00:00:00:00</span></span></footer>
+</section>
+
+<script>
+{
+const root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+root.classList.add('js');
+
+// ribbon words
+const words=['Human drama','UGC ads','Product demos','Motion design','Short-form','Sound design','Dropshipping creative'];
+const tr=document.getElementById('track');
+tr.innerHTML=[...words,...words].map(w=>'<span>'+w+'</span>').join('');
+
+// split headings into word masks
+document.querySelectorAll('.split').forEach(h=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}
+    else walk(c)})};
+  walk(h);
+  h.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*0.07)+'s');
+});
+
+// text scramble
+const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/*:<>';
+const scramble=el=>{
+  if(still)return;
+  const fin=el.dataset.text||(el.dataset.text=el.textContent);
+  let f=0;const total=fin.length*2+10;
+  const tick=()=>{f++;el.textContent=fin.split('').map((ch,i)=>ch===' '||ch==='·'?ch:(f>i*2+8?ch:glyphs[Math.random()*glyphs.length|0])).join('');if(f<total)requestAnimationFrame(tick);else el.textContent=fin};
+  tick();
+};
+
+// reveal on view
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-scramble]').forEach(scramble);
+  if(e.target.matches('[data-scramble]'))scramble(e.target);
+  seen.unobserve(e.target);
+}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.split,[data-scramble]').forEach(el=>seen.observe(el));
+
+// hover scramble on labels
+document.querySelectorAll('[data-scramble]').forEach(el=>el.addEventListener('mouseenter',()=>scramble(el)));
+
+// timecode from scroll (24fps)
+const tc=document.getElementById('tc'),tc2=document.getElementById('tc2'),nav=document.getElementById('nav');
+const fmt=fr=>{const p=n=>String(n).padStart(2,'0');const s=Math.floor(fr/24);return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+':'+p(fr%24)};
+
+// parallax + dashed links on the board
+const board=document.getElementById('board'),svg=document.getElementById('links');
+const frames=[...board.querySelectorAll('.frame')];
+let paths=[];
+const drawLinks=()=>{
+  if(getComputedStyle(svg).display==='none'){svg.innerHTML='';paths=[];return}
+  const b=board.getBoundingClientRect();let out='';
+  frames.forEach(a=>{const id=a.dataset.link;if(!id)return;const t=board.querySelector('.'+id);if(!t)return;
+    const ra=a.getBoundingClientRect(),rb=t.getBoundingClientRect();
+    let x1,y1,x2,y2,d;
+    if(rb.left>ra.right-10){x1=ra.right-b.left+4;y1=ra.top+ra.height*.55-b.top;x2=rb.left-b.left-4;y2=rb.top+rb.height*.45-b.top;const dx=Math.max(30,(x2-x1)*.55);d='M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+' '+(x2-dx)+' '+y2+' '+x2+' '+y2}
+    else{x1=ra.left+ra.width*.5-b.left;y1=ra.bottom-b.top+4;x2=rb.left+rb.width*.5-b.left;y2=rb.top-b.top-4;const dy=Math.max(24,(y2-y1)*.5);d='M'+x1+' '+y1+' C'+x1+' '+(y1+dy)+' '+x2+' '+(y2-dy)+' '+x2+' '+y2}
+    out+='<path class="dash" d="'+d+'"/><circle class="dot" cx="'+x1+'" cy="'+y1+'" r="4"/><circle class="dot" cx="'+x2+'" cy="'+y2+'" r="4"/>';});
+  svg.innerHTML=out;
+};
+const onScroll=()=>{
+  const y=scrollY;
+  const fr=Math.round(y/6);
+  tc.textContent=fmt(fr);tc2.textContent=fmt(fr);
+  nav.classList.toggle('solid',y>20);
+  if(!still&&innerWidth>700){
+    const h=innerHeight;
+    frames.forEach(f=>{const r=f.getBoundingClientRect();const off=(r.top+r.height/2-h/2)*parseFloat(f.dataset.speed||0);f.style.translate='0 '+off.toFixed(1)+'px'});
+    drawLinks();
+  }
+};
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+const ro=new ResizeObserver(()=>{if(innerWidth<=700)frames.forEach(f=>f.style.translate='');drawLinks()});
+ro.observe(board);
+board.querySelectorAll('img').forEach(i=>i.complete||i.addEventListener('load',drawLinks));
+onScroll();
+
+// videos: always muted, play when on screen, timecode HUD
+document.querySelectorAll('.screen').forEach(sc=>{
+  const v=sc.querySelector('video'),t=sc.querySelector('.t'),bar=sc.querySelector('.bar span');
+  v.muted=true;
+  v.addEventListener('timeupdate',()=>{t.textContent=fmt(Math.floor(v.currentTime*24));bar.style.width=(v.currentTime/(v.duration||10)*100)+'%'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.35});
+  io.observe(v);
+});
+
+// copy email
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('samites0015@gmail.com');cp.textContent='Copied'}catch(e){cp.textContent='samites0015@gmail.com'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+if(window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const l=new Lenis({lerp:.09});
+  const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:document.querySelector(id);if(t!==null){e.preventDefault();l.scrollTo(t,{offset:-70})}}));
+}
+}
+</script>
+</body>
+</html>
